@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Belajar & Profil Web</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #1e293b;
+      background: linear-gradient(160deg, #eff6ff 0%, #f8fafc 55%, #eef2ff 100%);
+    }
+
+    /* Navigasi atas */
+    nav {
+      background-color: #0f172a;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    .menu a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    .menu a:hover {
+      color: #38bdf8;
+    }
+
+    /* Bagian utama / hero */
+    .hero {
+      max-width: 920px;
+      margin: 28px auto 28px;
+      padding: 40px 30px;
+      border-radius: 16px;
+      color: #ffffff;
+      background:
+        linear-gradient(120deg, rgba(15, 23, 42, 0.84), rgba(37, 99, 235, 0.74)),
+        url("https://picsum.photos/id/1018/1200/600") center / cover no-repeat;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .tombol {
+      display: inline-block;
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      margin-right: 10px;
+    }
+
+    .tombol:hover {
+      background-color: #7dd3fc;
+    }
+
+    .tombol-sekunder {
+      display: inline-block;
+      border: 1px solid #cbd5e1;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+    }
+
+    .tombol-sekunder:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Wadah konten */
+    .wadah {
+      max-width: 920px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+    }
+
+    .judul-bagian {
+      font-size: 21px;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .subjudul-bagian {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    /* Grid kartu materi interaktif */
+    .grid-kartu {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .kartu {
+      flex: 1 1 260px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kartu:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.14);
+      border-color: #93c5fd;
+    }
+
+    .kartu img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .isi-kartu {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .badge-materi {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: bold;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .isi-kartu h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .isi-kartu p {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .btn-baca {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .kartu:hover .btn-baca {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    /* Pop-up Modal Materi Lengkap */
+    .modal-latar {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 50;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-latar.aktif {
+      display: flex;
+    }
+
+    .modal-kotak {
+      background: #ffffff;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 22px;
+      color: #0f172a;
+    }
+
+    .tombol-tutup {
+      background: #f1f5f9;
+      border: none;
+      color: #334155;
+      font-size: 20px;
+      font-weight: bold;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tombol-tutup:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .modal-konten p {
+      margin-bottom: 12px;
+      color: #334155;
+      font-size: 15px;
+    }
+
+    .modal-konten ul {
+      margin: 0 0 14px 20px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .modal-konten li {
+      margin-bottom: 6px;
+    }
+
+    .blok-kode {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* Bagian kontak dua kolom */
+    .grid-kontak {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .info-kontak {
+      flex: 1 1 280px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    .info-kontak h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .info-kontak p.deskripsi {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .item-kontak {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .item-kontak:last-of-type {
+      border-bottom: none;
+      margin-bottom: 16px;
+    }
+
+    .label-kontak {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #38bdf8;
+      margin-bottom: 2px;
+    }
+
+    .item-kontak a,
+    .item-kontak span {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .item-kontak a:hover {
+      text-decoration: underline;
+      color: #7dd3fc;
+    }
+
+    .sosial-link {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .sosial-link a {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .sosial-link a:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+    }
+
+    .kontak-box {
+      flex: 1 1 360px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .kontak-box h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .kontak-box label {
+      display: block;
+      font-size: 14px;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    .kontak-box input,
+    .kontak-box textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .kontak-box button {
+      margin-top: 14px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .kontak-box button:hover {
+      background-color: #1d4ed8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">Nadina Web</a>
+    <div class="menu">
+      <a href="#materi">Materi</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Selamat Datang di Website Saya</h1>
+    <p>Halaman portofolio dan catatan belajar HTML & CSS dasar dengan tampilan modern, materi interaktif yang bisa diklik, dan informasi kontak lengkap.</p>
+    <a href="#materi" class="tombol">Lihat Materi</a>
+    <a href="#kontak" class="tombol-sekunder">Hubungi Saya</a>
+  </header>
+
+  <main class="wadah">
+    <h2 id="materi" class="judul-bagian">Topik Latihan</h2>
+    <p class="subjudul-bagian">Klik salah satu kartu materi di bawah untuk membaca penjelasan lengkap beserta contoh kodenya.</p>
+
+    <div class="grid-kartu">
+      <!-- Kartu 1 -->
+      <article class="kartu" onclick="bukaMateri('struktur')">
+        <img src="https://picsum.photos/id/1015/500/300" alt="Pemandangan lembah dan sungai">
+        <div class="isi-kartu">
+          <span class="badge-materi">Modul 1</span>
+          <h3>Struktur & Teks HTML</h3>
+          <p>Mengatur judul, paragraf, daftar, tautan, serta susunan dasar dokumen HTML5.</p>
+          <button type="button" class="btn-baca">Baca Materi Lengkap</button>
+        </div>
+      </article>
+
+      <!-- Kartu 2 -->
+      <article class="kartu" onclick="bukaMateri('layout')">
+        <img src="https://picsum.photos/id/1025/500/300" alt="Anjing berbulu cokelat di atas selimut">
+        <div class="isi-kartu">
+          <span class="badge-materi">Modul 2</span>
+          <h3>Warna & Layout CSS</h3>
+          <p>Memakai gradasi latar belakang, jarak antar elemen, sudut membulat, dan kartu fleksibel.</p>
+          <button type="button" class="btn-baca">Baca Materi Lengkap</button>
+        </div>
+      </article>
+
+      <!-- Kartu 3 -->
+      <article class="kartu" onclick="bukaMateri('formulir')">
+        <img src="https://picsum.photos/id/1043/500/300" alt="Pemandangan alam bernuansa sejuk">
+        <div class="isi-kartu">
+          <span class="badge-materi">Modul 3</span>
+          <h3>Gambar & Formulir</h3>
+          <p>Menampilkan gambar berukuran seragam serta kolom isian untuk interaksi pengguna.</p>
+          <button type="button" class="btn-baca">Baca Materi Lengkap</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Bagian Informasi & Formulir Kontak -->
+    <section id="kontak" style="margin-top: 34px;">
+      <h2 class="judul-bagian">Informasi & Formulir Kontak</h2>
+      <div class="grid-kontak">
+
+        <aside class="info-kontak">
+          <h3>Hubungi Saya</h3>
+          <p class="deskripsi">Silakan hubungi melalui kontak di bawah ini untuk diskusi, kerja sama, atau pertanyaan seputar materi.</p>
+
+          <div class="item-kontak">
+            <span class="label-kontak">Email</span>
+            <a href="mailto:nama.kamu@email.com">nama.kamu@email.com</a>
+          </div>
+
+          <div class="item-kontak">
+            <span class="label-kontak">WhatsApp / Telepon</span>
+            <a href="https://wa.me/6281234567890" target="_blank">+62 812-3456-7890</a>
+          </div>
+
+          <div class="item-kontak">
+            <span class="label-kontak">Lokasi</span>
+            <span>Lampung, Indonesia</span>
+          </div>
+
+          <div class="item-kontak">
+            <span class="label-kontak">Media Sosial & Website</span>
+            <div class="sosial-link">
+              <a href="https://instagram.com" target="_blank">Instagram</a>
+              <a href="https://github.com" target="_blank">GitHub</a>
+              <a href="https://blogger.com" target="_blank">Blog</a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="kontak-box">
+          <h3>Kirim Pesan Langsung</h3>
+          <form onsubmit="alert('Terima kasih, ' + document.getElementById('nama').value + '! Pesanmu berhasil dikirim.'); this.reset(); return false;">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+
+            <label for="email">Email Pengirim</label>
+            <input type="email" id="email" placeholder="contoh@email.com" required>
+
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea>
+
+            <button type="submit">Kirim Pesan</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Jendela Pop-Up Detail Materi -->
+  <div id="modalMateri" class="modal-latar" onclick="tutupLuarModal(event)">
+    <div class="modal-kotak">
+      <div class="modal-header">
+        <div>
+          <span id="modalBadge" class="badge-materi">Modul</span>
+          <h2 id="modalJudul">Judul Materi</h2>
+        </div>
+        <button type="button" class="tombol-tutup" onclick="tutupMateri()" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modalIsi" class="modal-konten"></div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Nadina Web &bull; Dibuat untuk latihan HTML & CSS di W3Schools.
+  </footer>
+
+  <script>
+    const dataMateri = {
+      struktur: {
+        badge: "Modul 1 • Dasar HTML",
+        judul: "Struktur & Teks HTML Lengkap",
+        isi: `
+          <p>Setiap halaman web dibangun dari kerangka dasar HTML5. Bagian <strong>&lt;head&gt;</strong> menyimpan informasi meta dan judul tab, sedangkan <strong>&lt;body&gt;</strong> berisi konten yang tampil di layar.</p>
+          <ul>
+            <li><strong>&lt;h1&gt; sampai &lt;h6&gt;:</strong> Digunakan untuk judul dan subjudul berjenjang.</li>
+            <li><strong>&lt;p&gt;:</strong> Membuat paragraf teks yang rapi.</li>
+            <li><strong>&lt;strong&gt; &amp; &lt;em&gt;:</strong> Memberi penekanan tebal dan miring pada kata penting.</li>
+            <li><strong>&lt;ul&gt; &amp; &lt;li&gt;:</strong> Menyusun daftar berpoin (bullet list).</li>
+            <li><strong>&lt;a href="..."&gt;:</strong> Membuat tautan menuju halaman atau bagian lain.</li>
+          </ul>
+          <p><strong>Contoh Kode Dasar:</strong></p>
+          <pre class="blok-kode">&lt;h1&gt;Judul Utama&lt;/h1&gt;
+&lt;p&gt;Ini adalah paragraf dengan teks &lt;strong&gt;tebal&lt;/strong&gt;.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Poin pertama&lt;/li&gt;
+  &lt;li&gt;Poin kedua&lt;/li&gt;
+&lt;/ul&gt;</pre>
+        `
+      },
+      layout: {
+        badge: "Modul 2 • Styling CSS",
+        judul: "Warna, Background & Layout CSS",
+        isi: `
+          <p>CSS bertugas mengatur tampilan visual HTML agar lebih menarik, proporsional, dan nyaman dibaca di berbagai ukuran layar.</p>
+          <ul>
+            <li><strong>background: linear-gradient(...):</strong> Membuat gradasi warna halus tanpa file gambar tambahan.</li>
+            <li><strong>padding &amp; margin:</strong> Mengatur ruang di dalam kotak (padding) dan jarak antar kotak (margin).</li>
+            <li><strong>border-radius:</strong> Membuat sudut tombol atau kartu terlihat membulat modern.</li>
+            <li><strong>display: flex:</strong> Menyusun beberapa kartu secara sejajar dan otomatis turun baris pada layar kecil.</li>
+          </ul>
+          <p><strong>Contoh Kode CSS Kartu:</strong></p>
+          <pre class="blok-kode">.kartu {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}</pre>
+        `
+      },
+      formulir: {
+        badge: "Modul 3 • Interaksi",
+        judul: "Menampilkan Gambar & Formulir Input",
+        isi: `
+          <p>Website terasa lebih hidup ketika memuat gambar yang jelas serta formulir bagi pengunjung untuk berinteraksi.</p>
+          <ul>
+            <li><strong>&lt;img src="..." alt="..."&gt;:</strong> Menampilkan gambar dari internet atau folder lokal; <code>alt</code> membantu aksesibilitas.</li>
+            <li><strong>object-fit: cover:</strong> Menjaga proporsi foto tetap rapi tanpa terlihat gepeng.</li>
+            <li><strong>&lt;form&gt;, &lt;input&gt;, &lt;textarea&gt;:</strong> Menerima masukan nama, email, dan pesan dari pengunjung.</li>
+            <li><strong>Atribut required:</strong> Mewajibkan kolom diisi sebelum tombol kirim ditekan.</li>
+          </ul>
+          <p><strong>Contoh Kode Gambar &amp; Input:</strong></p>
+          <pre class="blok-kode">&lt;img src="https://picsum.photos/500/300" alt="Contoh foto"&gt;
+
+&lt;form&gt;
+  &lt;label for="nama"&gt;Nama:&lt;/label&gt;
+  &lt;input type="text" id="nama" required&gt;
+  &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+&lt;/form&gt;</pre>
+        `
+      }
+    };
+
+    function bukaMateri(kunci) {
+      const materi = dataMateri[kunci];
+      if (!materi) return;
+
+      document.getElementById("modalBadge").textContent = materi.badge;
+      document.getElementById("modalJudul").textContent = materi.judul;
+      document.getElementById("modalIsi").innerHTML = materi.isi;
+      document.getElementById("modalMateri").classList.add("aktif");
+    }
+
+    function tutupMateri() {
+      document.getElementById("modalMateri").classList.remove("aktif");
+    }
+
+    function tutupLuarModal(event) {
+      if (event.target.id === "modalMateri") {
+        tutupMateri();
+      }
+    }
+  </script>
+
+</body>
+</html>
